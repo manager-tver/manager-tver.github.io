@@ -814,6 +814,38 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:linear-gr
   .rv{opacity:1;transform:none}
 }
 
+
+/* ---------- applications ---------- */
+.apps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.app-card{
+  display:flex;flex-direction:column;min-width:0;padding:24px;
+  background:linear-gradient(155deg,rgba(25,18,58,.94),rgba(10,6,28,.96));
+  border:1px solid var(--line);border-radius:16px;position:relative;
+  transition:border-color .25s,box-shadow .25s,opacity .75s var(--ease),transform .75s var(--ease);
+}
+.app-card:hover,.app-card:focus-within{border-color:rgba(72,169,255,.55);box-shadow:0 12px 35px rgba(0,0,0,.22),0 0 24px rgba(72,169,255,.08)}
+.app-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.app-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;color:var(--cyan);background:rgba(33,243,198,.08);border:1px solid rgba(33,243,198,.22)}
+.app-icon svg{width:25px;height:25px}
+.app-label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--cyan)}
+.app-label-muted{color:var(--muted);text-align:right}
+.app-card h3{font-family:var(--display);font-size:20px;line-height:1.2;margin:0;color:var(--ink)}
+.app-subtitle{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--accent);margin-top:6px}
+.app-card p{font-size:14px;color:var(--ink-2);margin:12px 0 20px;line-height:1.55}
+.app-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.app-link{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;font-size:12px;font-weight:700;color:var(--ink);transition:border-color .2s,background .2s}
+.app-link:hover,.app-link:focus-visible{border-color:var(--cyan);background:rgba(33,243,198,.08)}
+.app-link-primary{color:var(--cyan)}
+.app-link svg,.apps-footer svg{width:15px;height:15px;flex:none}
+.app-pending{font-size:12px;color:var(--muted)}
+.apps-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:13px}
+.apps-footer a{display:inline-flex;align-items:center;gap:7px;color:var(--cyan);font-weight:600}
+.apps-footer a:hover{text-decoration:underline}
+@media (max-width:900px){.apps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.apps-grid{grid-template-columns:1fr}.app-card{padding:20px}}
+
+@media (min-width:1025px) and (max-width:1180px){.nav-links{display:none}.burger{display:grid}.mobile-panel{display:flex}.nav-tools{margin-left:auto}}
+
 </style>
 <noscript><style>.rv,.hero .rv{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
@@ -852,6 +884,15 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:linear-gr
     <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M12 3v18"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="12" rx="2.5"/><path d="m9 3.5 3 3 3-3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.4 3 7.7 7 9.3 4-1.6 7-4.9 7-9.3V5.8L12 3Z"/><path d="m9 11.5 2.2 2.2L15.5 9"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3.5 7.5 7 11M3.5 7.5H17M17 13l3.5 3.5L17 20M20.5 16.5H7"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6V3Z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-post" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2.5-2-5-2.5-8-2v14c3-.5 5.5 0 8 2m0-14c2.5-2 5-2.5 8-2v14c-3-.5-5.5 0-8 2m0-14v14"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4 11 13M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></symbol>
   </defs>
 </svg>
 
@@ -881,6 +922,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:linear-gr
       <a href="#calc" data-nav="calc">Калькулятор</a>
       <a href="#seo" data-nav="seo">SEO-студия</a>
       <a href="#lab" data-nav="lab">AI-лаборатория</a>
+      <a href="#apps" data-nav="apps">Приложения</a>
       <a href="#process" data-nav="process">Процесс</a>
       <a href="#faq" data-nav="faq">FAQ</a>
     </nav>
@@ -903,9 +945,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:linear-gr
   <a href="#calc">Юнит-экономика<span>03</span></a>
   <a href="#seo">SEO-студия<span>04</span></a>
   <a href="#lab">AI-лаборатория<span>05</span></a>
-  <a href="#process">Процесс<span>06</span></a>
-  <a href="#faq">FAQ<span>07</span></a>
-  <a href="#contact">Контакт<span>08</span></a>
+  <a href="#apps">Приложения<span>06</span></a>
+  <a href="#process">Процесс<span>07</span></a>
+  <a href="#faq">FAQ<span>08</span></a>
+  <a href="#contact">Контакт<span>09</span></a>
 </div>
 
 <main class="shell">
@@ -1275,12 +1318,73 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:linear-gr
   </div>
 </section>
 
+<!-- ===================== apps ===================== -->
+<section id="apps" data-accent="#48a9ff" data-accent2="#21f3c6">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-idx">06 / ПРИЛОЖЕНИЯ</div>
+        <h2 class="sec-title">Мои <em>приложения</em></h2>
+      </div>
+      <p class="sec-sub">Собственные проекты: приложения и полезные сервисы. Исходный код, подробности и доступные версии — на GitHub.</p>
+    </div>
+    <div class="apps-grid">
+      <article class="app-card rv" data-d="1">
+        <div class="app-card-top"><span class="app-icon"><svg aria-hidden="true"><use href="#i-tv"/></svg></span><span class="app-label">ANDROID</span></div>
+        <h3>ТВпросмотр</h3><span class="app-subtitle">TohaTV</span>
+        <p>Приложение для просмотра ТВ.</p>
+        <div class="app-actions"><a class="app-link" href="https://github.com/manager-tver/Tvprosmotr" target="_blank" rel="noopener noreferrer" aria-label="ТВпросмотр: репозиторий на GitHub (откроется в новой вкладке)"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          <a class="app-link app-link-primary" href="https://github.com/manager-tver/Tvprosmotr/releases" target="_blank" rel="noopener noreferrer" aria-label="ТВпросмотр: Версии APK (откроется в новой вкладке)">Версии APK<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+      </article>
+      <article class="app-card rv" data-d="2">
+        <div class="app-card-top"><span class="app-icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span class="app-label">ANDROID</span></div>
+        <h3>Браузер</h3><span class="app-subtitle">TBrowser</span>
+        <p>Браузер для Android с закладками, вкладками и темами.</p>
+        <div class="app-actions"><a class="app-link" href="https://github.com/manager-tver/Tbrowser" target="_blank" rel="noopener noreferrer" aria-label="Браузер: репозиторий на GitHub (откроется в новой вкладке)"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          <a class="app-link app-link-primary" href="https://github.com/manager-tver/Tbrowser/releases" target="_blank" rel="noopener noreferrer" aria-label="Браузер: Версии APK (откроется в новой вкладке)">Версии APK<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+      </article>
+      <article class="app-card rv" data-d="3">
+        <div class="app-card-top"><span class="app-icon"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span class="app-label">GITHUB</span></div>
+        <h3>ТЧат</h3>
+        <p>Приложение для общения.</p>
+        <div class="app-actions"><a class="app-link" href="https://github.com/manager-tver/Tchat" target="_blank" rel="noopener noreferrer" aria-label="ТЧат: репозиторий на GitHub (откроется в новой вкладке)"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+      </article>
+      <article class="app-card rv" data-d="1">
+        <div class="app-card-top"><span class="app-icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="app-label">GITHUB</span></div>
+        <h3>VPN</h3>
+        <p>VPN-приложение.</p>
+        <div class="app-actions"><a class="app-link" href="https://github.com/manager-tver/VPN-my" target="_blank" rel="noopener noreferrer" aria-label="VPN: репозиторий на GitHub (откроется в новой вкладке)"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+      </article>
+      <article class="app-card rv" data-d="2">
+        <div class="app-card-top"><span class="app-icon"><svg aria-hidden="true"><use href="#i-swap"/></svg></span><span class="app-label">WEB</span></div>
+        <h3>Конвертер</h3><span class="app-subtitle">ConvertLab</span>
+        <p>Онлайн-конвертер документов и изображений.</p>
+        <div class="app-actions"><a class="app-link" href="https://github.com/manager-tver/converter" target="_blank" rel="noopener noreferrer" aria-label="Конвертер: репозиторий на GitHub (откроется в новой вкладке)"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          <a class="app-link app-link-primary" href="https://manager-tver.github.io/converter/" target="_blank" rel="noopener noreferrer" aria-label="Конвертер: Открыть сервис (откроется в новой вкладке)">Открыть сервис<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+      </article>
+      <article class="app-card rv" data-d="3">
+        <div class="app-card-top"><span class="app-icon"><svg aria-hidden="true"><use href="#i-note"/></svg></span><span class="app-label">GITHUB</span></div>
+        <h3>Блокнот</h3>
+        <p>Приложение для заметок.</p>
+        <div class="app-actions"><a class="app-link" href="https://github.com/manager-tver/Bloknot" target="_blank" rel="noopener noreferrer" aria-label="Блокнот: репозиторий на GitHub (откроется в новой вкладке)"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+      </article>
+      <article class="app-card rv" data-d="1">
+        <div class="app-card-top"><span class="app-icon"><svg aria-hidden="true"><use href="#i-post"/></svg></span><span class="app-label">GITHUB</span></div>
+        <h3>Великий пост</h3>
+        <p>Приложение «Великий пост».</p>
+        <div class="app-actions"><a class="app-link" href="https://github.com/manager-tver/VelikiiPost" target="_blank" rel="noopener noreferrer" aria-label="Великий пост: репозиторий на GitHub (откроется в новой вкладке)"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+      </article>
+    </div>
+    <div class="apps-footer rv"><span>Новые версии Android-приложений доступны на страницах Releases.</span><a href="https://github.com/manager-tver?tab=repositories" target="_blank" rel="noopener noreferrer">Все репозитории <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+  </div>
+</section>
+
 <!-- ===================== process ===================== -->
 <section id="process" data-accent="#ffb020" data-accent2="#ff2e7e">
   <div class="wrap">
     <div class="proc-grid">
       <div class="proc-sticky rv">
-        <div class="sec-idx">06 / ПРОЦЕСС</div>
+        <div class="sec-idx">07 / ПРОЦЕСС</div>
         <h2 class="sec-title">Как идёт <em>работа</em></h2>
         <p class="sec-sub" style="margin-top:18px">Прозрачные этапы: вы видите, что происходит с карточкой на каждом шаге, и получаете файлы, а не обещания.</p>
         <span class="badge"><svg style="width:14px;height:14px" aria-hidden="true"><use href="#i-clock"/></svg>СТАРТ — В ТЕЧЕНИЕ СУТОК</span>
@@ -1322,7 +1426,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:linear-gr
   <div class="wrap">
     <div class="sec-head rv">
       <div>
-        <div class="sec-idx">07 / FAQ</div>
+        <div class="sec-idx">08 / FAQ</div>
         <h2 class="sec-title">Частые <em>вопросы</em></h2>
       </div>
       <p class="sec-sub">Если ответа нет — напишите в Telegram, отвечаю в течение суток.</p>
@@ -1345,7 +1449,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:linear-gr
   <div class="wrap">
     <div class="sec-head rv">
       <div>
-        <div class="sec-idx">08 / КОНТАКТ</div>
+        <div class="sec-idx">09 / КОНТАКТ</div>
         <h2 class="sec-title">Соберите бриф — <em>и напишите</em></h2>
       </div>
       <p class="sec-sub">Отметьте нужное, добавьте пару слов о товаре — сообщение соберётся само. Скопируйте его или откройте Telegram.</p>
@@ -1430,7 +1534,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:linear-gr
       </a>
       <nav class="foot-links" aria-label="Навигация в подвале">
         <a href="#services">Услуги</a><a href="#calc">Калькулятор</a><a href="#seo">SEO-студия</a>
-        <a href="#lab">AI-лаборатория</a><a href="#process">Процесс</a><a href="#faq">FAQ</a>
+        <a href="#lab">AI-лаборатория</a><a href="#apps">Приложения</a><a href="#process">Процесс</a><a href="#faq">FAQ</a>
         <a href="https://t.me/Cartadgt" target="_blank" rel="noopener">Telegram</a>
       </nav>
       <a class="btn btn-primary btn-sm" href="https://t.me/Cartadgt" target="_blank" rel="noopener" data-sfx="click"><svg aria-hidden="true"><use href="#i-tg"/></svg>t.me/Cartadgt</a>
